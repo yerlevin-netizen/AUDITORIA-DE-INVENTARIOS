@@ -5,18 +5,47 @@
 
 # AUDITORIA DE INVENTARIOS
 
-print("***AUDITORIA DE INVENTARIOS Y REABASTECIMIENTO***")
-#-----------------------
-# DATOS DEL INVENTARIO 
-# ARTICULOS DE LA MATRIZ
-inventario= [["A01","fibra optica",100,500],
-             ["A02","cable RJ45",200,500],
-             ["A03","routers",25,100],
-             ["A04","tarjetas de red",20,100],
-             ["A05","switches",45,100]]
 
 #-----------------------
-# FUNCION PARA MOSTRAR EL INVENTARIO
+# DATOS DEFINIDOS DEL INVENTARIO 
+# ARTICULOS DE LA MATRIZ
+productos_base= [["A01","fibra optica",500],
+                ["A02","cable RJ45",500],
+                ["A03","routers",100],
+                ["A04","tarjetas de red",100],
+                ["A05","switches",100]]
+inventario=[]
+
+print("***AUDITORIA DE INVENTARIOS Y REABASTECIMIENTO***")
+print("\n--por favor ingrese los datos del stock actual:")
+
+# utilizamos un bucle for para recorrer cada producto en la lista
+
+for producto in productos_base:
+    codigo= producto[0]
+    descripcion= producto[1]
+    stock_minimo= producto[2]
+
+    # Utilizamos un bucle infinito para que se rompa solo cuando el usuario ingrese numeros validos
+    while True:
+        try:
+            stock_actual= int(input(f"Ingrese el stock actual de {descripcion} (codigo {codigo}): "))
+
+            if stock_actual < 0:
+                print("El stock actual no puede ser negativo. Por favor, ingrese un valor válido.")
+                continue #regresa al inicio del bucle para pedir el dato nuevamente
+            break # rompe el bucle si el dato es valido y continua con el siguiente producto
+        except ValueError:
+            print("Por favor, ingrese un número válido.")
+
+    # armamos la fila completa con las 4 columnas: codigo, descripcion, stock actual y stock minimo
+    fila_producto= [codigo, descripcion, stock_actual, stock_minimo]
+
+    # Agregamos la fila completa a la matriz de inventario utilizando el método append.
+    inventario.append(fila_producto)
+
+#-----------------------
+# FUNCION PARA CALCULAR LA CANTIDAD A PEDIR PARA REABASTECIMIENTO
 
 def calcular_pedido(stock_actual, stock_minimo):
     # regla 1: si stock actual es menor al minimo requerido
@@ -49,3 +78,4 @@ for articulo in inventario:
 
 print("==========================================================")
 print("\n--fin del informe--")
+
